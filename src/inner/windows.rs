@@ -40,7 +40,7 @@ impl SerialPort {
 		function(&serial_port)
 	}
 
-	pub fn with_raw_mut<F, R>(&mut self, function: F) -> R
+	pub fn with_raw_mut<F, R>(&self, function: F) -> R
 	where
 		F: FnOnce(&mut serial2::SerialPort) -> R
 	{

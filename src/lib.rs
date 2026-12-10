@@ -131,7 +131,10 @@ impl SerialPort {
 	}
 
 	/// Configure (or reconfigure) the serial port.
-	pub fn set_configuration(&mut self, settings: &Settings) -> std::io::Result<()> {
+	///
+	/// This function takes a const reference `&self`, like [`Self::set_rts()`] and [`Self::set_break()`].
+	/// That allows you to reconfigure a port (for example to change the baud rate) while other tasks are reading from or writing to it.
+	pub fn set_configuration(&self, settings: &Settings) -> std::io::Result<()> {
 		self.inner.with_raw_mut(|raw| raw.set_configuration(settings))
 	}
 
