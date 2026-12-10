@@ -1,6 +1,5 @@
 use std::io::{IoSliceMut, IoSlice};
-use std::mem::ManuallyDrop;
-use std::os::fd::{AsRawFd, FromRawFd};
+use std::os::fd::AsRawFd;
 use std::task::{ready, Poll};
 use tokio::io::Interest;
 use tokio::io::unix::AsyncFd;
@@ -25,16 +24,6 @@ impl SerialPort {
 		F: FnOnce(&serial2::SerialPort) -> R
 	{
 		function(self.io.get_ref())
-	}
-
-	pub fn with_raw_mut<F, R>(&self, function: F) -> R
-	where
-		F: FnOnce(&mut serial2::SerialPort) -> R
-	{
-		let mut serial_port = ManuallyDrop::new(unsafe {
-			serial2::SerialPort::from_raw_fd(self.io.as_raw_fd())
-		});
-		function(&mut serial_port)
 	}
 
 	pub async fn read(&self, buf: &mut [u8]) -> std::io::Result<usize> {
