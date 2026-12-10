@@ -31,8 +31,7 @@ jobs:
     name: Check codebase
     runs-on: ubuntu-latest
     env:
-      RUSTFLAGS: "-D warnings"
-      RUSTDOCFLAGS: "-D warnings"
+      CARGO_BUILD_WARNINGS: deny
     strategy:
       matrix:
         target:

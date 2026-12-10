@@ -26,13 +26,6 @@ impl SerialPort {
 		function(self.io.get_ref())
 	}
 
-	pub fn with_raw_mut<F, R>(&mut self, function: F) -> R
-	where
-		F: FnOnce(&mut serial2::SerialPort) -> R
-	{
-		function(self.io.get_mut())
-	}
-
 	pub async fn read(&self, buf: &mut [u8]) -> std::io::Result<usize> {
 		self.io.async_io(Interest::READABLE, |inner| {
 			unsafe {

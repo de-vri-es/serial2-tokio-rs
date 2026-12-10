@@ -131,8 +131,12 @@ impl SerialPort {
 	}
 
 	/// Configure (or reconfigure) the serial port.
-	pub fn set_configuration(&mut self, settings: &Settings) -> std::io::Result<()> {
-		self.inner.with_raw_mut(|raw| raw.set_configuration(settings))
+	///
+	/// Note that this function takes a `&self`,
+	/// which means you can change the settings while a read or write is in progress.
+	/// Although this is safe, the result on the data transmission and reception in such a scenario is platform defined.
+	pub fn set_configuration(&self, settings: &Settings) -> std::io::Result<()> {
+		self.inner.with_raw(|raw| raw.set_configuration(settings))
 	}
 
 	/// Get the current configuration of the serial port.

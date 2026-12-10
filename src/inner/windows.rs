@@ -40,16 +40,6 @@ impl SerialPort {
 		function(&serial_port)
 	}
 
-	pub fn with_raw_mut<F, R>(&mut self, function: F) -> R
-	where
-		F: FnOnce(&mut serial2::SerialPort) -> R
-	{
-		let mut serial_port = ManuallyDrop::new(unsafe {
-			serial2::SerialPort::from_raw_handle(self.io.as_raw_handle())
-		});
-		function(&mut serial_port)
-	}
-
 	pub async fn read(&self, buf: &mut [u8]) -> std::io::Result<usize> {
 		loop {
 			self.io.readable().await?;
